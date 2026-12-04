@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulacros - Índice</title>
+    <style>
+        :root {
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .index-card {
+            width: 100%;
+            max-width: 600px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+        }
+
+        .index-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .index-kicker {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .index-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--text-main);
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 1.25rem 0 0.75rem;
+        }
+
+        .section-label:first-of-type {
+            margin-top: 0;
+        }
+
+        .menu-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .menu-item {
+            width: 100%;
+            text-align: left;
+            padding: 1rem;
+            background-color: #f9fafb;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .menu-item:hover {
+            background-color: #eff6ff;
+            border-color: var(--primary);
+        }
+
+        .menu-number {
+            font-weight: 700;
+            color: #4b5563;
+            min-width: 20px;
+        }
+
+        .menu-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .menu-name {
+            font-weight: 600;
+        }
+
+        .menu-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="index-card">
+        <div class="index-header">
+            <div class="index-kicker">Procuraduría General de la Nación</div>
+            <div class="index-title">Elige un simulacro</div>
+        </div>
+
+        <div class="section-label">Conocimiento por temas</div>
+        <div class="menu-group">
+            <a class="menu-item" href="conocimiento.html#constitucion">
+                <span class="menu-number">1</span>
+                <span class="menu-text">
+                    <span class="menu-name">Constitución y estructura del Estado</span>
+                    <span class="menu-desc">39 preguntas · Constitución, ramas del poder, organización electoral y acciones constitucionales.</span>
+                </span>
+            </a>
+            <a class="menu-item" href="conocimiento.html#procuraduria">
+                <span class="menu-number">2</span>
+                <span class="menu-text">
+                    <span class="menu-name">Procuraduría General de la Nación</span>
+                    <span class="menu-desc">25 preguntas · Funciones, elección, intervención y atención al
+                        público.</span>
+                </span>
+            </a>
+            <a class="menu-item" href="conocimiento.html#disciplinario">
+                <span class="menu-number">3</span>
+                <span class="menu-text">
+                    <span class="menu-name">Régimen y proceso disciplinario</span>
+                    <span class="menu-desc">27 preguntas · Órganos competentes, etapas, edicto, prescripción, sanciones, alcaldes y gobernadores.</span>
+                </span>
+            </a>
+            <a class="menu-item" href="conocimiento.html#empleo">
+                <span class="menu-number">4</span>
+                <span class="menu-text">
+                    <span class="menu-name">Empleo público, carrera y control</span>
+                    <span class="menu-desc">21 preguntas · Carrera administrativa (Ley 909), inhabilidades, nepotismo, control fiscal y anticorrupción.</span>
+                </span>
+            </a>
+            <a class="menu-item" href="conocimiento.html#contratacion">
+                <span class="menu-number">5</span>
+                <span class="menu-text">
+                    <span class="menu-name">Contratación estatal</span>
+                    <span class="menu-desc">20 preguntas · Garantías, supervisión e interventoría, presupuesto (CDP y RP) y modalidades de selección.</span>
+                </span>
+            </a>
+            <a class="menu-item" href="conocimiento.html#administrativo">
+                <span class="menu-number">6</span>
+                <span class="menu-text">
+                    <span class="menu-name">Derecho administrativo y procedimiento</span>
+                    <span class="menu-desc">13 preguntas · Derecho de petición, acto administrativo, recursos, contencioso administrativo y delegación.</span>
+                </span>
+            </a>
+            <a class="menu-item" href="conocimiento.html#juicio">
+                <span class="menu-number">7</span>
+                <span class="menu-text">
+                    <span class="menu-name">Juicio situacional y ética</span>
+                    <span class="menu-desc">2 preguntas · Casos de conducta dentro de conocimiento.</span>
+                </span>
+            </a>
+            <a class="menu-item" href="conocimiento.html#todos">
+                <span class="menu-number">8</span>
+                <span class="menu-text">
+                    <span class="menu-name">Todos los temas mezclados</span>
+                    <span class="menu-desc">147 preguntas · Simulacro integral de conocimiento.</span>
+                </span>
+            </a>
+        </div>
+
+        <div class="section-label">Comportamiento</div>
+        <div class="menu-group">
+            <a class="menu-item" href="comportamental.html">
+                <span class="menu-number">9</span>
+                <span class="menu-text">
+                    <span class="menu-name">Quiz Comportamental</span>
+                    <span class="menu-desc">50 preguntas de juicio situacional y comportamiento laboral.</span>
+                </span>
+            </a>
+        </div>
+        <div class="section-label">Integridad Dian</div>
+        <div class="menu-group">
+            <a class="menu-item" href="integridad_dian.html">
+                <span class="menu-number">10</span>
+                <span class="menu-text">
+                    <span class="menu-name">Integridad Dian</span>
+                    <span class="menu-desc">40 preguntas</span>
+                </span>
+            </a>
+        </div>
+
+        <div class="section-label">Servicio público</div>
+        <div class="menu-group">
+            <a class="menu-item" href="servicio_publico.html">
+                <span class="menu-number">11</span>
+                <span class="menu-text">
+                    <span class="menu-name">Servicio público</span>
+                    <span class="menu-desc">12 preguntas</span>
+                </span>
+            </a>
+        </div>
+
+        <div class="section-label">Guías de estudio</div>
+        <div class="menu-group">
+            <a class="menu-item" href="prohibiciones_servidores.html">
+                <span class="menu-number">12</span>
+                <span class="menu-text">
+                    <span class="menu-name">Prohibiciones de los servidores públicos</span>
+                    <span class="menu-desc">Guía didáctica · Constitución, arts. 126 a 129: nepotismo, contratos y política,
+                        doble asignación y gobiernos extranjeros.</span>
+                </span>
+            </a>
+            <a class="menu-item" href="medidas_cautelares.html">
+                <span class="menu-number">13</span>
+                <span class="menu-text">
+                    <span class="menu-name">Medidas cautelares</span>
+                    <span class="menu-desc">Guía didáctica · Para qué sirven, los dos presupuestos (fumus boni iuris y
+                        periculum in mora) y los tipos de medidas del CPACA, arts. 229 y siguientes.</span>
+                </span>
+            </a>
+            <a class="menu-item" href="cabildo_abierto.html">
+                <span class="menu-number">14</span>
+                <span class="menu-text">
+                    <span class="menu-name">Cabildo abierto</span>
+                    <span class="menu-desc">Guía didáctica · Qué es, dónde está (Art. 103 CP, Leyes 134 de 1994 y 1757 de
+                        2015), cómo se convoca y qué papel tiene la Procuraduría.</span>
+                </span>
+            </a>
+        </div>
+
+
+
+
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Guía y Quiz Móvil · Repaso Normativo</title>
+    <style>
+        :root {
+            --bg: #f3f5f8;
+            --card: #ffffff;
+            --ink: #161b22;
+            --muted: #57606a;
+            --primary: #1f4e78;
+            --primary-ink: #ffffff;
+            --accent: #7b2cbf;
+            --warn: #b55900;
+            --border: #d8dee4;
+            --ok-bg: #dafbe1;
+            --ok-border: #1a7f37;
+            --ok-ink: #116329;
+            --bad-bg: #ffebe9;
+            --bad-border: #cf222e;
+            --bad-ink: #a40e26;
+            --hint-bg: #fff8c5;
+            --hint-border: #bf8700;
+            --pill-bg: #eef3f8;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 12px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.45;
+            font-size: 16px;
+        }
+
+        .app {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            margin: 0 0 4px 0;
+            font-size: 1.15rem;
+            color: var(--primary);
+        }
+
+        .header p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .mode-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .mode-btn {
+            min-height: 44px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--card);
+            color: var(--ink);
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--primary-ink);
+        }
+
+        .topic-scroller {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+            scrollbar-width: none;
+        }
+
+        .topic-scroller::-webkit-scrollbar {
+            display: none;
+        }
+
+        .topic-chip {
+            flex: 0 0 auto;
+            min-height: 38px;
+            padding: 0 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--ink);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .topic-chip.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--primary);
+            background: var(--pill-bg);
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+
+        .card h2 {
+            margin: 0 0 6px 0;
+            font-size: 1.05rem;
+        }
+
+        .card .meta {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .card ul {
+            margin: 0 0 10px 0;
+            padding-left: 18px;
+        }
+
+        .card li {
+            margin-bottom: 6px;
+            font-size: 0.92rem;
+        }
+
+        .tip-box {
+            background: #fdf6ec;
+            border-left: 3px solid var(--warn);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 0.86rem;
+        }
+
+        .progress-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            transition: width 0.25s ease;
+        }
+
+        .q-text {
+            font-size: 0.98rem;
+            font-weight: 600;
+            margin: 0 0 10px 0;
+        }
+
+        .hint-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            margin-bottom: 10px;
+            min-height: 36px;
+        }
+
+        .hint-box {
+            display: none;
+            background: var(--hint-bg);
+            border-left: 3px solid var(--hint-border);
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 11px 13px;
+            font-size: 0.92rem;
+            color: var(--ink);
+            cursor: pointer;
+            min-height: 46px;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.correct {
+            background: var(--ok-bg);
+            border-color: var(--ok-border);
+            color: var(--ok-ink);
+            font-weight: 600;
+        }
+
+        .option-btn.incorrect {
+            background: var(--bad-bg);
+            border-color: var(--bad-border);
+            color: var(--bad-ink);
+        }
+
+        .feedback {
+            display: none;
+            margin-top: 10px;
+            padding: 9px 11px;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            background: #f6f8fa;
+            border: 1px solid var(--border);
+        }
+
+        .summary {
+            display: none;
+            text-align: center;
+        }
+
+        .primary-btn {
+            margin-top: 10px;
+            width: 100%;
+            min-height: 46px;
+            background: var(--primary);
+            color: var(--primary-ink);
+            border: none;
+            border-radius: 10px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <div class="header">
+            <h1>Repaso Normativo Móvil</h1>
+            <p>Temas consolidados sin duplicados: CGD, Principios CGD, Estructura PGN, Prohibiciones 126–129, CPACA,
+                MIPG/MECI, Causales Art. 31, Víctimas, Selección Abreviada, Principios Contratación, Orientación,
+                Peculado y Estatuto Anticorrupción</p>
+            <div id="quiz-progress-wrap" style="display:none;">
+                <div class="progress-row">
+                    <span id="progress-text">Respondidas: 0 / 0</span>
+                    <span id="score-text">Aciertos: 0</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mode-switch">
+            <button class="mode-btn active" id="btn-notes" type="button" onclick="setMode('notes')">Resumen por
+                temas</button>
+            <button class="mode-btn" id="btn-quiz" type="button" onclick="setMode('quiz')">Quiz interactivo</button>
+        </div>
+
+        <div class="topic-scroller" id="topic-scroller"></div>
+        <div id="main-content"></div>
+
+        <div class="card summary" id="summary-box">
+            <h2 id="summary-title">Resultado</h2>
+            <p id="summary-detail"></p>
+            <button class="primary-btn" type="button" onclick="resetQuiz()">Reiniciar quiz</button>
+        </div>
+    </div>
+
+    <script>
+        const topics = [
+            {
+                id: "all",
+                label: "Todos",
+                badge: "Integrado · Sin duplicados",
+                title: "Todos los temas consolidados",
+                meta: "Contenido depurado de todas las imágenes enviadas (se omiten repeticiones)",
+                points: [
+                    "Código General Disciplinario (Ley 1952/2019 mod. Ley 2094/2021): separación instrucción/juzgamiento, doble conformidad y C-030/2023.",
+                    "Principios y normas rectoras CGD (035): legalidad, favorabilidad, ilicitud sustancial, culpabilidad (prohibida responsabilidad objetiva), debido proceso y defensa, investigación integral, proporcionalidad, inocencia y duda, y otras garantías.",
+                    "Estructura de la Procuraduría (Decreto Ley 262/2000 mod. Decreto Ley 1851/2021): dirección, apoyo, misionales y competencia más allá del territorio.",
+                    "Prohibiciones de servidores públicos (Constitución arts. 126–129): nepotismo, 'yo te elijo, tú me eliges', convocatoria pública, contratos/política, doble asignación y gobiernos extranjeros.",
+                    "Procedimiento Administrativo — CPACA (Ley 1437/2011 y Ley 2080/2021): inicio, participación, pruebas, decisión motivada y publicidad/recursos.",
+                    "MIPG y Control Interno (Ley 87/1993, Decretos 1083/2015 y 1499/2017): 7 dimensiones, MECI y roles frente a la PGN.",
+                    "Causales de Exclusión de Responsabilidad (Art. 31 CGD): eventos, deberes, protección/presión, error invencible e inimputabilidad.",
+                    "Ley de Víctimas (Ley 1448/2011, Leyes 2078/2021 y 2421/2024): vigencia prorrogada a 2031, hechos desde 1985, enfoque diferencial, RUV y reparación integral.",
+                    "Contratación Estatal — Selección Abreviada (082, Ley 1150/2007 y Decreto 1082/2015) y Principios de la Contratación (079, Ley 80/1993).",
+                    "Competencias Comportamentales — Orientación al Ciudadano (135), Peculado (100) y Estatuto Anticorrupción (091, Ley 1474/2011 y Ley 2195/2022)."
+                ],
+                tip: "Filtra por tema arriba para estudiar cada ficha o cambia a 'Quiz interactivo'."
+            },
+            {
+                id: "cgd",
+                label: "1. CGD y Principios",
+                badge: "Derecho Disciplinario · Inicial y 035",
+                title: "Código General Disciplinario y Principios Rectores",
+                meta: "Ley 1952/2019 (arts. 1, 4, 6–10 y 12–14), Ley 2094/2021 · Sentencia C-030/2023",
+                points: [
+                    "Regula responsabilidad disciplinaria de servidores públicos y sujetos disciplinables (texto original Ley 1952/2019; compilación vigente con Ley 2094/2021); separación instrucción/juzgamiento, doble conformidad en supuestos legales y C-030/2023.",
+                    "Legalidad (Art. 4 CGD) y Favorabilidad (Art. 8 CGD): falta y sanción requieren fundamento legal previo; se aplica de preferencia la norma más favorable, incluso si es posterior.",
+                    "Ilicitud sustancial (Art. 9) y Culpabilidad (Art. 10): afectación sustancial del deber funcional sin justificación; sanción solo por dolo o culpa sancionable (prohibida la responsabilidad objetiva).",
+                    "Debido proceso y defensa (Arts. 22 y 23 CGD): autoridad competente e imparcial, instructor distinto de quien juzga, defensa material y designación de abogado, contradicción y solicitud de pruebas.",
+                    "Investigación integral (Art. 13), Proporcionalidad (Art. 6), Inocencia y duda (Art. 14 CGD) y otras garantías: investigar con igual rigor lo que demuestra responsabilidad y lo que descarta; sanción acorde con clasificación y graduación; presunción de inocencia hasta fallo ejecutoriado y duda razonable a favor del disciplinable; dignidad humana (Art. 1), igualdad y no discriminación (Art. 7) y cosa juzgada disciplinaria (Art. 18)."
+                ],
+                tip: "No basta un error: exige legalidad, ilicitud sustancial, culpabilidad y debido proceso."
+            },
+            {
+                id: "p262",
+                label: "2. Decreto 262",
+                badge: "Ministerio Público · 026",
+                title: "Estructura de la Procuraduría (Decreto Ley 262 de 2000)",
+                meta: "Decreto Ley 262/2000, art. 2 y concordantes; Decreto Ley 1851/2021",
+                points: [
+                    "Regula organización, estructura, competencias internas y funcionamiento de la PGN, además de carrera, inhabilidades, incompatibilidades y situaciones administrativas de sus servidores.",
+                    "Dirección y apoyo: Despacho del Procurador General, Viceprocuraduría, Secretaría General y dependencias de apoyo, oficinas asesoras y unidades especializadas.",
+                    "Dependencias misionales: procuradurías delegadas, judiciales y territoriales (funciones preventivas, de intervención o disciplinarias según competencia).",
+                    "Presencia territorial (regionales, distritales y provinciales) y competencia: la sede territorial no define por sí sola todos los asuntos; revisa materia, sujeto, instancia y función.",
+                    "Decreto Ley 1851 de 2021 modificó estructura y competencias internas; separación funcional entre instrucción y juzgamiento."
+                ],
+                tip: "Dirección → Misión → Territorio: ubica la dependencia y luego verifica materia, sujeto, instancia y función."
+            },
+            {
+                id: "prohibiciones",
+                label: "3. Prohibiciones 126–129",
+                badge: "Constitución · Arts. 126–129",
+                title: "Prohibiciones de los Servidores Públicos",
+                meta: "Constitución Política de 1991, arts. 126 a 129 (art. 126 mod. AL 2/2015; art. 127 mod. AL 2/2004)",
+                points: [
+                    "Art. 126, inc. 1 (Nepotismo): prohibido nombrar, postular ni contratar parientes hasta 4.° grado de consanguinidad, 2.° de afinidad, 1.° civil, cónyuge o compañero permanente (un sobrino es 3.° de consanguinidad, por lo que aplica la prohibición).",
+                    "Art. 126, incs. 2 y 3 ('Yo te elijo, tú me eliges'): prohibido con quienes intervinieron en su postulación o designación ni sus parientes; se exceptúan nombramientos por normas de ingreso o ascenso por méritos en carrera.",
+                    "Art. 126, inc. 4 (Convocatoria pública): salvo concursos legales, la elección por corporaciones públicas requiere convocatoria pública reglada con publicidad, transparencia, participación ciudadana, equidad de género y mérito.",
+                    "Art. 127 (Contratos y política): prohibido contratar con entidades públicas o privadas que manejen recursos públicos (salvo excepciones legales); Rama Judicial, órganos electorales, de control y de seguridad no participan en política salvo votar; presionar ciudadanos con el empleo para campaña es causal de mala conducta.",
+                    "Art. 128 (Doble asignación) y Art. 129 (Gobiernos extranjeros): prohibido desempeñar simultáneamente más de un empleo público o recibir más de una asignación del tesoro público (Nación, entidades territoriales y descentralizadas), salvo excepciones legales; y prohibido aceptar cargos, honores o recompensas de gobiernos extranjeros u organismos internacionales o contratar con ellos sin previa autorización del Gobierno."
+                ],
+                tip: "En la PGN, como órgano de control, rige la prohibición total de participar en actividades de partidos y controversias políticas, conservando el derecho al sufragio (art. 127, inc. 2)."
+            },
+            {
+                id: "cpaca",
+                label: "4. CPACA",
+                badge: "Derecho Administrativo · 065",
+                title: "Procedimiento Administrativo — CPACA",
+                meta: "Ley 1437 de 2011, arts. 3–4, 34–42, 65 y ss.; Ley 2080 de 2021",
+                points: [
+                    "Regla de aplicación (Art. 34): procedimiento común y principal sin perjuicio de los especiales; suple vacíos de regulación especial.",
+                    "1. Iniciación (Arts. 4 y 35): por petición de interés general o particular, deber legal o de oficio, garantizando el derecho de defensa.",
+                    "2. Participación (Arts. 37–38): informar a terceros directamente afectados; los interesados pueden intervenir y presentar argumentos.",
+                    "3. Pruebas (Art. 40): aportar, solicitar y practicar pruebas antes de la decisión de fondo, con oportunidad para controvertirlas.",
+                    "4. Decisión motivada (Art. 42) y 5. Publicidad y recursos: decidir con base en pruebas/informes y oír opiniones; publicar o notificar, informar recursos y respetar términos."
+                ],
+                tip: "Secuencia clave: Inicio → Participación → Prueba → Decisión, con debido proceso en toda la actuación."
+            },
+            {
+                id: "mipg",
+                label: "5. MIPG y MECI",
+                badge: "Anticorrupción · 095",
+                title: "MIPG y Control Interno",
+                meta: "Ley 87 de 1993; Decretos 1083 de 2015 y 1499 de 2017; Función Pública",
+                points: [
+                    "MIPG (Modelo Integrado de Planeación y Gestión): orienta la gestión hacia resultados para necesidades ciudadanas y articula planeación, gestión, evaluación y control.",
+                    "Siete dimensiones: 1. Talento humano; 2. Direccionamiento estratégico y planeación; 3. Gestión con valores para resultados; 4. Evaluación de resultados; 5. Información y comunicación; 6. Gestión del conocimiento y la innovación; 7. Control interno.",
+                    "Control interno: protege recursos, gestiona riesgos y procura cumplimiento de objetivos y normas; es responsabilidad de toda la organización.",
+                    "MECI: fortalece el control interno, se articula con MIPG y combina componentes de control y líneas de defensa.",
+                    "Responsabilidades: alta dirección, gestores, instancias de seguimiento y control interno (evaluación independiente). Control interno de gestión y control disciplinario interno son funciones distintas."
+                ],
+                tip: "No confundas control interno de gestión con control disciplinario interno."
+            },
+            {
+                id: "causales",
+                label: "6. Causales Art. 31",
+                badge: "Derecho Disciplinario · 040",
+                title: "Causales de Exclusión de Responsabilidad",
+                meta: "Ley 1952/2019, art. 31, modificado por Ley 2094/2021, art. 5",
+                points: [
+                    "Regla general y examen concreto: no hay responsabilidad si se acredita causal del art. 31 del CGD; requisitos deben verificarse con pruebas.",
+                    "Eventos y deberes (1–4): fuerza mayor; caso fortuito; estricto cumplimiento de deber constitucional o legal de mayor importancia; orden legítima de autoridad competente con formalidades legales.",
+                    "Protección y presión (5–7): salvar derecho propio o ajeno con necesidad, adecuación, proporcionalidad y razonabilidad; insuperable coacción ajena; miedo insuperable.",
+                    "Error invencible (8): convicción errada e invencible de que la conducta no constituye falta disciplinaria (el error vencible tiene otros efectos según sea de hecho o de derecho).",
+                    "Inimputabilidad (9): informarse a la dependencia administrativa correspondiente; no se reconoce si el disciplinable preordenó su comportamiento."
+                ],
+                tip: "Causal + Requisitos + Prueba. Obedecer una orden manifiestamente ilegítima no equivale a orden legítima."
+            },
+            {
+                id: "victimas",
+                label: "7. Víctimas",
+                badge: "Derechos Humanos y Paz · 110",
+                title: "Ley de Víctimas (Ley 1448 de 2011)",
+                meta: "Ley 1448/2011 vigente; Ley 2078/2021 y Ley 2421/2024",
+                points: [
+                    "Objeto y vigencia: atención, asistencia y reparación integral a víctimas del conflicto armado interno; prorrogada hasta el 10 de junio de 2031 (Leyes 2078/2021 y 2421/2024).",
+                    "Ámbito y requisitos: daños por hechos desde el 1 de enero de 1985 en supuestos del art. 3 y con ocasión del conflicto armado; no exige condena previa del responsable.",
+                    "Enfoque diferencial: medidas adaptadas a edad, género, discapacidad y pertenencia étnica, entre otros factores.",
+                    "Reparación integral: restitución, indemnización, rehabilitación, satisfacción y garantías de no repetición (dimensiones individual, colectiva, material, moral y simbólica).",
+                    "RUV: declaración ante el Ministerio Público; la UARIV valora y decide la inclusión. El registro reconoce una situación, no crea la condición de víctima."
+                ],
+                tip: "Asistencia humanitaria y reparación integral tienen finalidades distintas, y la reparación no se reduce a dinero."
+            },
+            {
+                id: "contratacion",
+                label: "8. Contratación y Selección",
+                badge: "Contratación Estatal · 079 y 082",
+                title: "Principios de la Contratación y Selección Abreviada",
+                meta: "Ley 80/1993 (arts. 23–26), Ley 1150/2007 (arts. 2.2 y 5.3), Decreto 1082/2015, Constitución art. 209",
+                points: [
+                    "Tres ejes del estatuto (Ley 80/1993): transparencia, economía y responsabilidad, aplicados junto con los principios de la función administrativa (Art. 23).",
+                    "Transparencia (Art. 24), Economía (Art. 25) y Responsabilidad (Art. 26): reglas claras, objetivas y conocidas con publicidad y contradicción (prohibidas exigencias indebidas a proponentes); trámites necesarios, términos precisos y uso adecuado de recursos sin omitir estudios, requisitos ni garantías legales; servidores vigilan ejecución, protegen derechos de entidad, contratista y terceros y responden por acciones y omisiones conforme a la ley.",
+                    "Planeación y objetividad: identificar necesidad y riesgos, preparar estudios y documentos previos y elegir la oferta más favorable conforme a criterios legales, sin preferencias personales.",
+                    "Selección abreviada (082): modalidad objetiva con procedimientos simplificados para causales legales (bienes/servicios uniformes y de común utilización, menor cuantía, servicios de salud, licitación desierta); en bienes uniformes el menor precio opera previa verificación de requisitos; menor cuantía depende del presupuesto anual en salarios mínimos y no equivale a mínima cuantía.",
+                    "Licitación desierta y subasta inversa: puede adelantarse selección abreviada si inicia dentro de los 4 meses siguientes a la declaratoria de desierta (no habilita automáticamente contratación directa); la subasta inversa es un mecanismo, no una modalidad autónoma."
+                ],
+                tip: "TER: Transparencia, Economía, Responsabilidad. Menos trámites no significa menos controles, y la contratación directa también respeta los principios."
+            },
+            {
+                id: "orientacion_peculado",
+                label: "9. Orientación y Peculado",
+                badge: "Competencias · 135 y Penal · 100",
+                title: "Orientación al Ciudadano y Peculado",
+                meta: "Decreto 1083/2015 art. 2.2.4.7 (mod. Dec. 815/2018) · Ley 599/2000 arts. 397–400",
+                points: [
+                    "Orientación al ciudadano: dirigir decisiones/acciones a usuarios internos, externos y ciudadanos con legalidad, respeto y oportunidad; escucha activa, servicio incluyente y coordinación/mejora.",
+                    "Caso práctico y clave: ante dificultades con canal digital, explicar paso a paso, ofrecer canal accesible y verificar comprensión; no prometer decisiones fuera de competencia ni favorecer conocidos; explicar fundamento y alternativas ante negativas.",
+                    "Peculado — nexo funcional: bienes bajo administración, tenencia o custodia por razón o con ocasión de funciones (incluye bienes de particulares confiados por ese vínculo).",
+                    "Apropiación (Art. 397) y Uso (Art. 398): apropiarse en provecho propio o de tercero vs. usar indebidamente o permitir uso sin exigir apropiación.",
+                    "Aplicación oficial diferente (Art. 399) y Peculado culposo (Art. 400): destinación oficial distinta con presupuestos/perjuicio del tipo (no todo cambio presupuestal es delito) vs. extravío, pérdida o daño por culpa e infracción del deber de cuidado."
+                ],
+                tip: "En peculado, recuerda la clave A-U-D-C: apropiación, uso, destino y culpa."
+            },
+            {
+                id: "anticorrupcion",
+                label: "10. Estatuto Anticorrupción",
+                badge: "Anticorrupción · 091",
+                title: "Estatuto Anticorrupción (Ley 1474 de 2011)",
+                meta: "Ley 1474/2011, texto vigente Ley 2195/2022, arts. 73, 76, 83 y ss.",
+                points: [
+                    "Finalidad: fortalecer la prevención, investigación y sanción de la corrupción y la efectividad del control de la gestión pública, integrando medidas administrativas, penales, disciplinarias y fiscales.",
+                    "Prevención institucional y Transparencia y ética: gestión de riesgos de corrupción, controles y seguimiento, canales de denuncia y cultura de legalidad y transparencia; el art. 73 vigente prevé Programas de Transparencia y Ética Pública (PTEP), modificado por la Ley 2195 de 2022 (estudiar texto actualizado).",
+                    "Vigilancia contractual (Art. 83): las entidades deben vigilar permanentemente la correcta ejecución del contrato mediante supervisión o interventoría para proteger la moralidad y prevenir la corrupción.",
+                    "Alertas y denuncias (Arts. 76 y 44): supervisores e interventores deben informar hechos que puedan constituir corrupción o poner en riesgo el cumplimiento contractual; la entidad debe disponer mecanismos de atención de quejas y denuncias."
+                ],
+                tip: "Una misma conducta puede originar distintas responsabilidades (cada una con sus elementos y procedimiento) y no toda irregularidad es automáticamente un delito de corrupción."
+            }
+        ];
+
+        const quizQuestions = [
+            {
+                topic: "cgd",
+                question: "¿Qué establece la infografía sobre el Código General Disciplinario respecto a la sentencia C-030 de 2023?",
+                hint: "Revisa el apartado sobre la PGN y los elegidos populares.",
+                options: [
+                    {
+                        text: "Reconoce la potestad administrativa de la PGN y reitera la reserva judicial para imponer sanciones indicadas a elegidos populares en ejercicio",
+                        isCorrect: true,
+                        rationale: "Correcto: ese es el alcance indicado en el apartado de C-030 de 2023."
+                    },
+                    {
+                        text: "Elimina la separación entre instrucción y juzgamiento en todos los procesos disciplinarios",
+                        isCorrect: false,
+                        rationale: "La separación entre instrucción y juzgamiento se mantiene para garantizar imparcialidad y debido proceso."
+                    },
+                    {
+                        text: "Establece que la Ley 1952 de 2019 no fue modificada por la Ley 2094 de 2021",
+                        isCorrect: false,
+                        rationale: "La Ley 1952 de 2019 sí fue modificada por la Ley 2094 de 2021 en la compilación vigente."
+                    }
+                ]
+            },
+            {
+                topic: "cgd",
+                question: "Según la ficha 035 sobre principios y normas rectoras del CGD, ¿qué regla rige en materia de culpabilidad y duda?",
+                hint: "Revisa los apartados de culpabilidad (Art. 10) e inocencia y duda (Art. 14 CGD).",
+                options: [
+                    {
+                        text: "Solo se sanciona por dolo o culpa sancionable (prohibida la responsabilidad objetiva) y la duda razonable que no pueda eliminarse se resuelve a favor del disciplinable",
+                        isCorrect: true,
+                        rationale: "Correcto: la ficha 035 prohíbe la responsabilidad objetiva y exige resolver a favor del disciplinable la duda razonable ineliminable."
+                    },
+                    {
+                        text: "La responsabilidad disciplinaria es objetiva y la duda razonable se resuelve en contra del investigado",
+                        isCorrect: false,
+                        rationale: "La responsabilidad objetiva está prohibida y la duda razonable favorece al disciplinable."
+                    },
+                    {
+                        text: "La norma más favorable posterior nunca puede aplicarse en materia disciplinaria",
+                        isCorrect: false,
+                        rationale: "Por favorabilidad (Art. 8 CGD), la norma más favorable se aplica de preferencia, incluso si es posterior."
+                    }
+                ]
+            },
+            {
+                topic: "p262",
+                question: "Según el Decreto Ley 262 de 2000 (026), ¿qué ocurre si se analiza la competencia de una dependencia territorial?",
+                hint: "Mira el recuadro de 'Competencia' en la imagen 026.",
+                options: [
+                    {
+                        text: "La sede territorial no define por sí sola todos los asuntos; deben revisarse materia, sujeto, instancia y función",
+                        isCorrect: true,
+                        rationale: "Correcto: el territorio no agota el análisis de competencia ni de los actos de distribución."
+                    },
+                    {
+                        text: "La ubicación geográfica basta para determinar toda la competencia sin revisar funciones",
+                        isCorrect: false,
+                        rationale: "La imagen indica expresamente que la sede territorial no define por sí sola todos los asuntos."
+                    },
+                    {
+                        text: "El Decreto Ley 1851 de 2021 derogó la existencia de procuradurías delegadas",
+                        isCorrect: false,
+                        rationale: "El Decreto Ley 1851 de 2021 modificó estructura y competencias internas del Decreto Ley 262."
+                    }
+                ]
+            },
+            {
+                topic: "prohibiciones",
+                question: "Según el artículo 126 de la Constitución, ¿qué ocurre si un alcalde quiere nombrar a su sobrino (tercer grado de consanguinidad) en un cargo de libre nombramiento y remoción?",
+                hint: "Revisa el límite de grados de consanguinidad en el nepotismo (art. 126).",
+                options: [
+                    {
+                        text: "No puede hacerlo, porque el nepotismo se prohíbe hasta el cuarto grado de consanguinidad",
+                        isCorrect: true,
+                        rationale: "Correcto: un sobrino es tercer grado de consanguinidad y está dentro del límite de cuarto grado del art. 126."
+                    },
+                    {
+                        text: "Sí puede hacerlo, porque el nepotismo solo aplica al primer grado de consanguinidad",
+                        isCorrect: false,
+                        rationale: "La prohibición abarca hasta el cuarto grado de consanguinidad."
+                    },
+                    {
+                        text: "Sí puede hacerlo sin excepción, porque es un cargo de libre nombramiento y remoción",
+                        isCorrect: false,
+                        rationale: "La excepción del art. 126 corresponde al ingreso o ascenso por méritos en carrera."
+                    }
+                ]
+            },
+            {
+                topic: "cpaca",
+                question: "En el procedimiento administrativo del CPACA (065), ¿cuál es la regla sobre pruebas antes de la decisión de fondo?",
+                hint: "Revisa el numeral '3. Pruebas' (Art. 40).",
+                options: [
+                    {
+                        text: "Pueden aportarse, solicitarse y practicarse antes de la decisión de fondo, con oportunidad para controvertirlas",
+                        isCorrect: true,
+                        rationale: "Correcto: el Art. 40 resalta tanto la práctica previa a la decisión de fondo como la contradicción."
+                    },
+                    {
+                        text: "Solo pueden practicarse después de notificado el recurso contra la decisión definitiva",
+                        isCorrect: false,
+                        rationale: "Las pruebas se aportan, solicitan y practican antes de la decisión de fondo."
+                    },
+                    {
+                        text: "El CPACA nunca suple vacíos de procedimientos especiales",
+                        isCorrect: false,
+                        rationale: "Según el Art. 34, el CPACA suple lo no previsto en la regulación especial."
+                    }
+                ]
+            },
+            {
+                topic: "mipg",
+                question: "¿Qué diferencia se destaca en MIPG y Control Interno (095) respecto al control interno?",
+                hint: "Observa los apartados 'Control interno' y 'Clave para la PGN'.",
+                options: [
+                    {
+                        text: "Es responsabilidad de toda la organización, y el control interno de gestión y el control disciplinario interno son funciones distintas",
+                        isCorrect: true,
+                        rationale: "Correcto: no es solo de una oficina y no se confunde con el control disciplinario interno."
+                    },
+                    {
+                        text: "Compete exclusivamente a la oficina de control interno y equivale al control disciplinario",
+                        isCorrect: false,
+                        rationale: "La infografía aclara que es responsabilidad de toda la organización y distingue ambas funciones."
+                    },
+                    {
+                        text: "MIPG solo contempla tres dimensiones y no se articula con MECI",
+                        isCorrect: false,
+                        rationale: "MIPG contempla siete dimensiones y MECI se articula con MIPG."
+                    }
+                ]
+            },
+            {
+                topic: "causales",
+                question: "Sobre las causales de exclusión de responsabilidad del Art. 31 del CGD (040), ¿qué indica la clave para el examen?",
+                hint: "Busca 'Clave para el examen' y 'Límite' en la imagen 040.",
+                options: [
+                    {
+                        text: "Obedecer una orden manifiestamente ilegítima no equivale a orden legítima, y cada causal exige requisitos probados",
+                        isCorrect: true,
+                        rationale: "Correcto: no basta invocar la causal y una orden manifiestamente ilegítima no ampara como orden legítima."
+                    },
+                    {
+                        text: "Basta invocar la causal sin probar los requisitos ni distinguir error invencible de error vencible",
+                        isCorrect: false,
+                        rationale: "La causal y sus requisitos deben verificarse con pruebas y distinguirse según el tipo de error."
+                    },
+                    {
+                        text: "La inimputabilidad se reconoce aunque el disciplinable haya preordenado su comportamiento",
+                        isCorrect: false,
+                        rationale: "No se reconoce si el disciplinable preordenó su comportamiento."
+                    }
+                ]
+            },
+            {
+                topic: "victimas",
+                question: "¿Qué señala la infografía de la Ley de Víctimas (110) sobre su vigencia y el Registro Único de Víctimas (RUV)?",
+                hint: "Revisa los numerales 1, 2 y 5 de la imagen 110.",
+                options: [
+                    {
+                        text: "Fue prorrogada hasta el 10 de junio de 2031 y el registro reconoce una situación sin crear la condición de víctima",
+                        isCorrect: true,
+                        rationale: "Correcto: así lo precisan los apartados de vigencia, hechos desde 1985 y RUV."
+                    },
+                    {
+                        text: "Exige condena penal previa del responsable y solo cubre hechos posteriores a 2021",
+                        isCorrect: false,
+                        rationale: "Cubre hechos desde el 1 de enero de 1985 y no exige condena previa del responsable."
+                    },
+                    {
+                        text: "La reparación integral se limita exclusivamente al pago de dinero",
+                        isCorrect: false,
+                        rationale: "La reparación no se reduce al pago de dinero."
+                    }
+                ]
+            },
+            {
+                topic: "contratacion",
+                question: "En Contratación Estatal (079 y 082), ¿qué se indica sobre los principios de la Ley 80 de 1993, la licitación desierta y la subasta inversa?",
+                hint: "Revisa los tres ejes del estatuto y los recuadros de licitación desierta y clave para el examen.",
+                options: [
+                    {
+                        text: "Los tres ejes son transparencia, economía y responsabilidad; en licitación desierta cabe selección abreviada dentro de 4 meses y la subasta inversa es un mecanismo, no una modalidad",
+                        isCorrect: true,
+                        rationale: "Correcto: reúne los tres ejes del estatuto (079) y las reglas de licitación desierta y subasta inversa (082)."
+                    },
+                    {
+                        text: "La economía permite omitir estudios, requisitos y garantías legales y la subasta inversa es una modalidad autónoma",
+                        isCorrect: false,
+                        rationale: "La economía exige trámites necesarios sin omitir estudios, requisitos ni garantías, y la subasta inversa es un mecanismo."
+                    },
+                    {
+                        text: "La declaratoria de licitación desierta habilita automáticamente la contratación directa sin plazo alguno",
+                        isCorrect: false,
+                        rationale: "No habilita automáticamente la contratación directa."
+                    }
+                ]
+            },
+            {
+                topic: "orientacion_peculado",
+                question: "¿Cuál es la diferencia clave entre peculado por apropiación (Art. 397), por uso (Art. 398) y culposo (Art. 400) en la imagen 100?",
+                hint: "Revisa los apartados de apropiación, uso, destinación oficial diferente y culposo.",
+                options: [
+                    {
+                        text: "Apropiación implica tomar para sí o un tercero; uso indebido no exige apropiación; culposo ocurre por culpa con infracción del deber de cuidado",
+                        isCorrect: true,
+                        rationale: "Correcto: cada tipo tiene elementos distintos dentro del vínculo funcional (A-U-D-C)."
+                    },
+                    {
+                        text: "Todo cambio presupuestal constituye peculado por aplicación oficial diferente",
+                        isCorrect: false,
+                        rationale: "La imagen indica que no todo cambio presupuestal constituye delito."
+                    },
+                    {
+                        text: "El peculado por uso exige necesariamente apropiación definitiva del bien público",
+                        isCorrect: false,
+                        rationale: "La clave del peculado por uso señala expresamente que no exige apropiación."
+                    }
+                ]
+            },
+            {
+                topic: "anticorrupcion",
+                question: "Según la ficha 091 sobre el Estatuto Anticorrupción (Ley 1474 de 2011), ¿qué establecen los apartados de vigilancia contractual, alertas y clave para el examen?",
+                hint: "Revisa 'Vigilancia contractual', 'Alertas y denuncias' y 'Clave para el examen'.",
+                options: [
+                    {
+                        text: "Exige vigilar permanentemente la ejecución mediante supervisión o interventoría, reportar alertas/denuncias y tener presente que una conducta puede originar distintas responsabilidades",
+                        isCorrect: true,
+                        rationale: "Correcto: la ficha 091 resalta la vigilancia por supervisión/interventoría, el deber de informar riesgos o corrupción y la pluralidad de responsabilidades."
+                    },
+                    {
+                        text: "Establece que toda irregularidad es automáticamente un delito de corrupción y elimina la supervisión contractual",
+                        isCorrect: false,
+                        rationale: "La ficha aclara que no toda irregularidad es automáticamente un delito de corrupción y mantiene la vigilancia contractual."
+                    },
+                    {
+                        text: "Elimina los Programas de Transparencia y Ética Pública (PTEP) y los canales de denuncia",
+                        isCorrect: false,
+                        rationale: "El art. 73 vigente prevé los PTEP (mod. Ley 2195/2022) y las entidades deben disponer mecanismos de quejas y denuncias."
+                    }
+                ]
+            }
+        ];
+
+        let currentMode = "notes";
+        let selectedTopic = "all";
+        let answeredCount = 0;
+        let score = 0;
+
+        function setMode(mode) {
+            currentMode = mode;
+            document.getElementById("btn-notes").classList.toggle("active", mode === "notes");
+            document.getElementById("btn-quiz").classList.toggle("active", mode === "quiz");
+            document.getElementById("quiz-progress-wrap").style.display = mode === "quiz" ? "block" : "none";
+            document.getElementById("summary-box").style.display = "none";
+            renderScroller();
+            if (mode === "notes") {
+                renderNotes();
+            } else {
+                resetQuiz();
+            }
+        }
+
+        function renderScroller() {
+            const scroller = document.getElementById("topic-scroller");
+            scroller.innerHTML = "";
+            topics.forEach((t) => {
+                const chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "topic-chip" + (selectedTopic === t.id ? " active" : "");
+                chip.textContent = t.label;
+                chip.onclick = () => {
+                    selectedTopic = t.id;
+                    renderScroller();
+                    if (currentMode === "notes") {
+                        renderNotes();
+                    } else {
+                        resetQuiz();
+                    }
+                };
+                scroller.appendChild(chip);
+            });
+        }
+
+        function renderNotes() {
+            const container = document.getElementById("main-content");
+            container.innerHTML = "";
+            const list = selectedTopic === "all"
+                ? topics.slice(1)
+                : topics.filter((t) => t.id === selectedTopic);
+
+            list.forEach((item) => {
+                const card = document.createElement("div");
+                card.className = "card";
+
+                const badge = document.createElement("div");
+                badge.className = "badge";
+                badge.textContent = item.badge;
+
+                const h2 = document.createElement("h2");
+                h2.textContent = item.title;
+
+                const meta = document.createElement("div");
+                meta.className = "meta";
+                meta.textContent = item.meta;
+
+                const ul = document.createElement("ul");
+                item.points.forEach((pt) => {
+                    const li = document.createElement("li");
+                    li.textContent = pt;
+                    ul.appendChild(li);
+                });
+
+                const tip = document.createElement("div");
+                tip.className = "tip-box";
+                tip.textContent = item.tip;
+
+                card.appendChild(badge);
+                card.appendChild(h2);
+                card.appendChild(meta);
+                card.appendChild(ul);
+                card.appendChild(tip);
+                container.appendChild(card);
+            });
+        }
+
+        function getActiveQuestions() {
+            if (selectedTopic === "all") return quizQuestions;
+            const filtered = quizQuestions.filter((q) => q.topic === selectedTopic);
+            return filtered.length ? filtered : quizQuestions;
+        }
+
+        function resetQuiz() {
+            const qs = getActiveQuestions();
+            answeredCount = 0;
+            score = 0;
+            updateProgress(qs.length);
+            document.getElementById("summary-box").style.display = "none";
+
+            const container = document.getElementById("main-content");
+            container.innerHTML = "";
+
+            qs.forEach((q, idx) => {
+                const card = document.createElement("div");
+                card.className = "card";
+
+                const badge = document.createElement("div");
+                badge.className = "badge";
+                badge.textContent = `Pregunta ${idx + 1} de ${qs.length}`;
+
+                const qText = document.createElement("p");
+                qText.className = "q-text";
+                qText.textContent = q.question;
+
+                const hintBtn = document.createElement("button");
+                hintBtn.type = "button";
+                hintBtn.className = "hint-btn";
+                hintBtn.textContent = "Ver pista";
+
+                const hintBox = document.createElement("div");
+                hintBox.className = "hint-box";
+                hintBox.textContent = q.hint;
+
+                hintBtn.onclick = () => {
+                    const open = hintBox.style.display === "block";
+                    hintBox.style.display = open ? "none" : "block";
+                    hintBtn.textContent = open ? "Ver pista" : "Ocultar pista";
+                };
+
+                const optionsWrap = document.createElement("div");
+                optionsWrap.className = "options";
+
+                const feedback = document.createElement("div");
+                feedback.className = "feedback";
+
+                const btns = [];
+
+                q.options.forEach((opt) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "option-btn";
+                    btn.textContent = opt.text;
+
+                    btn.onclick = () => {
+                        if (btn.disabled) return;
+                        answeredCount += 1;
+                        if (opt.isCorrect) {
+                            score += 1;
+                            btn.classList.add("correct");
+                        } else {
+                            btn.classList.add("incorrect");
+                        }
+                        btns.forEach((b, i) => {
+                            b.disabled = true;
+                            if (q.options[i].isCorrect) b.classList.add("correct");
+                        });
+                        feedback.style.display = "block";
+                        feedback.textContent = opt.rationale;
+                        updateProgress(qs.length);
+
+                        if (answeredCount === qs.length) {
+                            const box = document.getElementById("summary-box");
+                            document.getElementById("summary-title").textContent =
+                                score === qs.length ? "¡Excelente desempeño!" : "Repaso completado";
+                            document.getElementById("summary-detail").textContent =
+                                `Respondiste correctamente ${score} de ${qs.length} preguntas.`;
+                            box.style.display = "block";
+                        }
+                    };
+
+                    btns.push(btn);
+                    optionsWrap.appendChild(btn);
+                });
+
+                card.appendChild(badge);
+                card.appendChild(qText);
+                card.appendChild(hintBtn);
+                card.appendChild(hintBox);
+                card.appendChild(optionsWrap);
+                card.appendChild(feedback);
+                container.appendChild(card);
+            });
+        }
+
+        function updateProgress(total) {
+            document.getElementById("progress-text").textContent = `Respondidas: ${answeredCount} / ${total}`;
+            document.getElementById("score-text").textContent = `Aciertos: ${score}`;
+            const pct = total ? (answeredCount / total) * 100 : 0;
+            document.getElementById("progress-fill").style.width = `${pct}%`;
+        }
+
+        renderScroller();
+        renderNotes();
+    </script>
+</body>
+
+</html>
